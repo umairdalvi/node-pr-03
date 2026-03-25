@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Book Entry</title>
+        <link rel="stylesheet" href="/css/style.css" />
+    </head>
+    <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+        <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-lg">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                <%= book ? 'Update' : 'Add' %> Book Details
+            </h1>
+
+            <form action="/<%= book ? 'updateBook/' + book.id : 'createBook' %>" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700"> Book Name </label>
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        value="<%= book ? book.name : '' %>"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700"> Genre </label>
+                    <input
+                        type="text"
+                        name="genre"
+                        required
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        value="<%= book ? book.genre : '' %>"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700"> Author Name </label>
+                    <input
+                        type="text"
+                        name="author"
+                        required
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        value="<%= book ? book.author : '' %>"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700"> ISBN </label>
+                    <input
+                        type="text"
+                        name="isbn"
+                        required
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        value="<%= book ? book.isbn : '' %>"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700"> Price </label>
+                    <input
+                        type="number"
+                        name="price"
+                        step="0.01"
+                        required
+                        class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        value="<%= book ? book.price : '' %>"
+                    />
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+                >
+                    Submit
+                </button>
+            </form>
+        </div>
+    </body>
+</html>
